@@ -98,6 +98,8 @@
     // i servizi stanno sopra la linea del percorso (che ha una presa larga 18 px per il passaggio del mouse) e sotto i marker
     map.createPane('mpServizi'); map.getPane('mpServizi').style.zIndex = 450;
     var tela = Lf.canvas({ padding: 0.5, pane: 'mpServizi' });
+    // il puntino che segue il mouse sta sopra anche ai nomi dei paesi, se no in mezzo ai nomi sparisce
+    map.createPane('mpSegno'); map.getPane('mpSegno').style.zIndex = 660; map.getPane('mpSegno').style.pointerEvents = 'none';
     if (POI) { map.attributionControl.addAttribution(esc(POI.fonte || 'OpenStreetMap')); }
     var S = null, primaVolta = true, segno = null, fin = null, iFin = null;
 
@@ -237,7 +239,7 @@
       if (km == null || !S) { if (segno) { gruppi.segno.removeLayer(segno); segno = null; } return; }
       var pt = S.M.punto(S.p, km);
       if (!segno) {
-        segno = Lf.circleMarker([pt.lat, pt.lon], { radius: 7, color: '#fff', weight: 2, fillColor: colore('--inchiostro', '#241419'), fillOpacity: 1, interactive: false });
+        segno = Lf.circleMarker([pt.lat, pt.lon], { pane: 'mpSegno', radius: 8, color: '#fff', weight: 3, fillColor: colore('--inchiostro', '#241419'), fillOpacity: 1, interactive: false });
         gruppi.segno.addLayer(segno);
       } else { segno.setLatLng([pt.lat, pt.lon]); }
       // nella mappa del giorno, se il puntino esce da quello che si vede, la mappa lo va a prendere
