@@ -327,8 +327,9 @@
     return 'https://www.stay22.com/allez/' + encodeURIComponent(c.provider || 'booking') + '?' + q.join('&');
   }
 
-  // Altimetria giorno per giorno: lo stesso profilo con i pallini dei servizi, un grafico per tappa
-  // Va chiamata dopo puntoPerPunto(), che prepara un contenitore `.pf-giorno-prof` in testa a ogni giorno.
+  // Altimetria e mappa giorno per giorno: lo stesso profilo con i pallini dei servizi e una mappa centrata sul giorno,
+  // collegati fra loro (il mouse sull'altimetria muove il puntino sulla mappa e viceversa).
+  // Va chiamata dopo puntoPerPunto(), che prepara `.pf-giorno-prof` e `.pf-giorno-mappa` in testa a ogni giorno.
   var giorniAperti = true, dettagliAperti = false, profGiorni = [];
   function perGiorno() {
     var bt = document.getElementById('pf-b-giorni');
@@ -341,9 +342,19 @@
     if (!giorniAperti || !window.PianificaProfilo || !R || R.tappe.length < 2) return;
     R.tappe.forEach(function (tp) {
       var g = document.querySelector('#pf-ppp .pf-giorno-prof[data-n="' + tp.n + '"]');
+      var gm = document.querySelector('#pf-ppp .pf-giorno-mappa[data-n="' + tp.n + '"]');
       if (!g) return;
+      var pr = null, mg = null;
       try {
-        var pr = window.PianificaProfilo.crea(g, { t: t, lingua: L, onHover: function (km) { if (mappa && mappa.evidenzia) mappa.evidenzia(km); } });
+        if (gm && window.PianificaMappa && window.PianificaMappa.crea && window.L) {
+          mg = window.PianificaMappa.crea(gm, { t: t, lingua: L, giorno: true, prenota: E.stay22 && E.stay22.aid ? urlStruttura : null,
+                                                  onHover: function (km) { if (pr && pr.evidenzia) pr.evidenzia(km); } });
+          mg.disegna({ M: M, p: R.p, piano: R.piano, evento: E, dati: D, tipi: R.tipi, finestra: [tp.km0, tp.km1] });
+          profGiorni.push(mg);
+        }
+      } catch (e) { console.warn('mappa del giorno', e); mg = null; }
+      try {
+        pr = window.PianificaProfilo.crea(g, { t: t, lingua: L, onHover: function (km) { if (mg) mg.evidenzia(km); else if (mappa && mappa.evidenzia) mappa.evidenzia(km); } });
         pr.disegna({ M: M, p: R.p, piano: R.piano, tappe: R.tappe, rampe: R.rampe, salite: R.salite, stat: R.stat, buchi: R.buchi, finestra: [tp.km0, tp.km1] });
         profGiorni.push(pr);
       } catch (e) { console.warn('profilo del giorno', e); }
@@ -470,7 +481,7 @@
       righe.sort(function (a, b) { return a.km - b.km; });
       h += '<div class="pf-giorno"><h3>' + esc(t('giorno')) + ' ' + tp.n + ' · ' + esc(nomePunto(tp.da)) + ' → ' + esc(nomePunto(tp.a)) +
         ' <span class="pf-piccolo">' + n(tp.km, 1) + ' km · ' + n(tp.su) + ' m D+ ' + sigle(tp) + '</span></h3>' +
-        racconto(tp) + '<div class="pf-giorno-prof" data-n="' + tp.n + '"></div>' +
+        racconto(tp) + '<div class="pf-giorno-graf"><div class="pf-giorno-prof" data-n="' + tp.n + '"></div><div class="pf-giorno-mappa" data-n="' + tp.n + '"></div></div>' +
         '<div class="pf-scorri"><table class="pf-tab"><thead><tr><th class="n">' + esc(t('km_giorno')) + '</th><th class="n">' + esc(t('km_totali')) + '</th><th>' + esc(t('luogo')) + '</th>' +
         col.map(function (c) { return '<th>' + esc(t('c_' + c) === 'c_' + c ? c : t('c_' + c)) + '</th>'; }).join('') + '<th>' + esc(t('note')) + '</th></tr></thead><tbody>';
       righe.forEach(function (r) {

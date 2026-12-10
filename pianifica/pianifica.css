@@ -97,3 +97,10 @@ body{background:var(--pf-fondo);color:var(--pf-inchiostro);font-family:var(--pf-
 .pf-logo-rwgps{height:26px;width:auto}
 #pf-mappa-rwgps iframe{width:100%;height:560px;border:0;border-radius:12px;display:block}
 @media print{#pf-mappa-rwgps{display:none!important}}
+
+/* mappa del giorno accanto all'altimetria del giorno */
+.pf-giorno-graf{display:grid;gap:10px;margin:6px 0 8px}
+.pf-giorno-graf .pf-giorno-prof:not(:empty){margin:0}
+.pf-giorno-mappa:empty{display:none}
+@media (min-width:860px){.pf-giorno-graf{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}}
+@media print{.pf-giorno-graf{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.pf-giorno-mappa .mp-carta-giorno{height:240px}.pf-giorno-mappa .mp-legenda{display:none}}

@@ -358,7 +358,8 @@ window.PIANIFICA_EVENTO = {
       ],
       "note": [
         "originale"
-      ]
+      ],
+      "provvisorio": true
     },
     "newbie": {
       "pezzi": [
@@ -368,7 +369,8 @@ window.PIANIFICA_EVENTO = {
       ],
       "note": [
         "newbie"
-      ]
+      ],
+      "provvisorio": true
     },
     "originale+elba": {
       "pezzi": [
@@ -394,7 +396,8 @@ window.PIANIFICA_EVENTO = {
       "note": [
         "originale",
         "elba"
-      ]
+      ],
+      "provvisorio": true
     },
     "newbie+elba": {
       "pezzi": [
