@@ -87,9 +87,10 @@
       '<span class="pf-lingue">' + LINGUE.map(function (x) { return '<button data-lang="' + x + '" class="' + (x === L ? 'on' : '') + '">' + x.toUpperCase() + '</button>'; }).join(' ') + '</span>' +
     '</header>' +
     '<section class="pf-intro"><h1 id="pf-titolo"></h1>' +
+      // `"partnership": false` in rwgps lascia solo il logo della serie, senza la scritta e senza il logo di Ride with GPS
       (E.rwgps ? '<p class="pf-partner">' + (E.rwgps.logo_serie ? '<img class="pf-logo-serie" src="' + esc(E.rwgps.logo_serie) + '" alt="Bike Adventure Series">' : '') +
-        '<span>' + esc(t('partnership')) + '</span>' +
-        '<a href="https://ridewithgps.com" target="_blank" rel="noopener"><img class="pf-logo-rwgps" src="https://ridewithgps.com/images/logos/horizontal-logo.svg" alt="Ride with GPS"></a></p>' : '') +
+        (E.rwgps.partnership === false ? '' : '<span>' + esc(t('partnership')) + '</span>' +
+        '<a href="https://ridewithgps.com" target="_blank" rel="noopener"><img class="pf-logo-rwgps" src="https://ridewithgps.com/images/logos/horizontal-logo.svg" alt="Ride with GPS"></a>') + '</p>' : '') +
       '<p id="pf-intro-t"></p></section>' +
     '<h2 id="pf-h-modulo"></h2>' +
     '<section class="pf-modulo" id="pf-modulo"></section>' +

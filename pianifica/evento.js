@@ -48,7 +48,8 @@ window.PIANIFICA_EVENTO = {
     }
   },
   "rwgps": {
-    "logo_serie": "logo-bas.svg"
+    "logo_serie": "logo-bas.svg",
+    "partnership": false
   },
   "stay22": {
     "aid": "adventurelabsrl",
