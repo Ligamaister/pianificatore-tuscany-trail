@@ -84,11 +84,18 @@ window.PIANIFICA_EVENTO = {
         "en": "Elba Island Detour"
       }
     },
-    "raccordo-piombino": {
-      "gpx": "../gpx/raccordo-newbie-piombino.gpx",
+    "newbie-piombino": {
+      "gpx": "../gpx/newbie-verso-piombino.gpx",
       "nome": {
-        "it": "raccordo per il porto di Piombino (indicativo)",
-        "en": "link to Piombino port (indicative)"
+        "it": "strada per il porto di Piombino",
+        "en": "road to Piombino port"
+      }
+    },
+    "piombino-venturina": {
+      "gpx": "../gpx/piombino-venturina.gpx",
+      "nome": {
+        "it": "ritorno da Piombino a Venturina Terme",
+        "en": "return from Piombino to Venturina Terme"
       }
     }
   },
@@ -263,16 +270,29 @@ window.PIANIFICA_EVENTO = {
       }
     },
     {
-      "tratto": "raccordo-piombino",
+      "tratto": "newbie-piombino",
       "da": 0,
-      "a": 19.2,
+      "a": 32.1,
       "nome": {
-        "it": "Il raccordo per il porto di Piombino",
-        "en": "The link to Piombino port"
+        "it": "Verso il porto di Piombino",
+        "en": "Towards Piombino port"
       },
       "testo": {
-        "it": "Dal percorso Newbie al porto di Piombino per la Val di Cornia. È un collegamento indicativo calcolato da noi su strade normali, non una traccia ufficiale dell'evento.",
-        "en": "From the Newbie route to Piombino port through the Val di Cornia. It is an indicative link we calculated on ordinary roads, not an official event track."
+        "it": "Da Venturina Terme si va verso il mare e il porto di Piombino, dove parte il traghetto per l'Elba.",
+        "en": "From Venturina Terme you head for the sea and Piombino port, where the ferry to Elba leaves."
+      }
+    },
+    {
+      "tratto": "piombino-venturina",
+      "da": 0,
+      "a": 23.6,
+      "nome": {
+        "it": "Il rientro a Venturina Terme",
+        "en": "Back to Venturina Terme"
+      },
+      "testo": {
+        "it": "Sbarcati a Piombino si torna a Venturina Terme e all'arrivo, per una strada diversa da quella dell'andata.",
+        "en": "Off the ferry in Piombino you ride back to Venturina Terme and the finish, on a different road from the way out."
       }
     }
   ],
@@ -280,18 +300,18 @@ window.PIANIFICA_EVENTO = {
     "bivio-piombino": {
       "tratto": "originale",
       "vicino_a": [
-        42.9262,
-        10.4996
+        42.92823,
+        10.545624
       ],
       "dopo_km": 400
     },
     "bivio-newbie": {
       "tratto": "newbie",
       "vicino_a": [
-        42.953456,
-        10.649387
+        43.027578,
+        10.603182
       ],
-      "prima_km": 60
+      "dopo_km": 150
     }
   },
   "trasferimenti": {
@@ -299,8 +319,8 @@ window.PIANIFICA_EVENTO = {
       "tipo": "traghetto",
       "da": {
         "nome": "Piombino",
-        "lat": 42.9262,
-        "lon": 10.4996
+        "lat": 42.92823,
+        "lon": 10.545624
       },
       "a": {
         "nome": "Portoferraio",
@@ -406,7 +426,7 @@ window.PIANIFICA_EVENTO = {
           "a": "bivio-newbie"
         },
         {
-          "tratto": "raccordo-piombino"
+          "tratto": "newbie-piombino"
         },
         {
           "trasferimento": "traghetto-elba"
@@ -419,21 +439,16 @@ window.PIANIFICA_EVENTO = {
           "inverso": true
         },
         {
-          "tratto": "raccordo-piombino",
-          "da": "fine",
-          "a": "inizio"
-        },
-        {
-          "tratto": "newbie",
-          "da": "bivio-newbie"
+          "tratto": "piombino-venturina"
         }
       ],
       "note": [
         "newbie",
         "elba",
-        "raccordo"
+        "newbie_elba"
       ],
-      "provvisorio": true
+      "provvisorio": true,
+      "giorni": 4
     }
   },
   "anello": null,
@@ -639,9 +654,9 @@ window.PIANIFICA_EVENTO = {
       "it": "Il Detour all'Isola d'Elba aggiunge circa 114 km e 1.800 metri di dislivello sull'isola, compresi nel biglietto. Si aggiunge al percorso Originale o al percorso Newbie e si può fare o lasciare anche durante il viaggio.",
       "en": "The Elba Island Detour adds about 114 km and 1,800 metres of climbing on the island, included in the ticket. It adds to the Original route or to the Newbie route, and you can take it or leave it even during the trip."
     },
-    "raccordo": {
-      "it": "Dal percorso Newbie al porto di Piombino il pianificatore usa un raccordo indicativo di circa 19 km a tratta, calcolato da noi su strade normali. La guida parla di una deviazione di circa 9 km, quindi i km di quei giorni possono cambiare.",
-      "en": "From the Newbie route to Piombino port the planner uses an indicative link of about 19 km each way, calculated by us on ordinary roads. The guide speaks of a detour of about 9 km, so the km of those days may change."
+    "newbie_elba": {
+      "it": "Con il Detour all'Isola d'Elba il giro del Newbie si fa quasi tutto. Arrivati a Venturina Terme si prosegue per circa 32 km fino al porto di Piombino e si prende il traghetto. Tornati dall'isola, da Piombino si rientra a Venturina Terme per un'altra strada, circa 23 km.",
+      "en": "With the Elba Island Detour you ride almost the whole Newbie loop. Back in Venturina Terme you carry on for about 32 km to Piombino port and take the ferry. Back from the island, you ride from Piombino to Venturina Terme on a different road, about 23 km."
     }
   },
   "zone": [],
